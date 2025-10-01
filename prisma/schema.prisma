@@ -6,14 +6,12 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
-
 
 model User {
   id Int @id @default(autoincrement())
@@ -24,20 +22,19 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   role Role @default(USER)
-  tenatId Int 
+  tenatId Int
   tenat Tenat @relation(fields: [tenatId], references: [id])
 }
+
 enum Role {
   USER
   ADMIN
-
 }
 
-model Tenat {
+model Tenat{
   id Int @id @default(autoincrement())
-  bane String
+  name String
   createdAt DateTime
-  updateAt DateTime
+  updatedAt DateTime
   users User[]
-
 }
