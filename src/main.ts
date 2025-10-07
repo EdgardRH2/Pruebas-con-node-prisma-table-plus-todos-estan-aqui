@@ -10,6 +10,16 @@ async function bootstrap() {
     .setDescription('Descripcion de la API')
     .setVersion('1.0')
     .addTag('api')
+    .addBearerAuth({
+      type: 'http',
+      scheme: 'bearer',
+      bearerFormat: 'JWT',
+      in: 'header',
+      name: 'Authorization',
+      description: 'Hola soy la descripcion de bearer token',
+
+    })
+    .addSecurityRequirements('bearer')
     .build();
   
   
